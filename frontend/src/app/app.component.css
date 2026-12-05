@@ -1,0 +1,42 @@
+.tf-sidebar {
+  width: 248px;
+  min-width: 248px;
+  background-color: var(--tf-sidebar);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tf-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+}
+
+.tf-nav-link {
+  color: #94a3b8;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border-left: 3px solid transparent;
+}
+
+.tf-nav-link:hover {
+  color: #f8fafc;
+  background-color: var(--tf-sidebar-hover);
+}
+
+.tf-nav-link.active {
+  color: #ffffff;
+  background-color: var(--tf-sidebar-active);
+  border-left-color: #3b82f6;
+}
+
+@media (max-width: 767.98px) {
+  .tf-sidebar {
+    width: 100%;
+    min-width: 100%;
+  }
+}

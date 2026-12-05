@@ -1,0 +1,256 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="tf-page-title mb-1">Operations Command Center</h1>
+    <p class="tf-page-subtitle mb-0">Live shipment telemetry, fleet readiness, and exception monitoring</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a routerLink="/tracking" class="btn btn-light border btn-sm d-flex align-items-center gap-1">
+      <lucide-icon name="map-pin" [size]="14"></lucide-icon>
+      <span>Track Package</span>
+    </a>
+    <a routerLink="/shipments" class="btn btn-primary btn-sm d-flex align-items-center gap-1">
+      <lucide-icon name="plus" [size]="14"></lucide-icon>
+      <span>Register Shipment</span>
+    </a>
+  </div>
+</div>
+
+@if (loading) {
+  <div class="tf-card p-5 text-center text-secondary">
+    <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+    Loading live metrics from MySQL...
+  </div>
+} @else if (error) {
+  <div class="alert alert-danger d-flex align-items-center justify-content-between">
+    <span>{{ error }}</span>
+    <button class="btn btn-sm btn-outline-danger" (click)="loadDashboard()">Retry</button>
+  </div>
+} @else if (stats) {
+  <!-- KPI Grid -->
+  <div class="row g-3 mb-4">
+    <div class="col-xl-3 col-sm-6">
+      <div class="tf-card tf-kpi-card p-3 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-secondary small fw-medium mb-1">Total Shipments</div>
+            <div class="fs-2 fw-bold lh-1 mb-2">{{ stats.totalShipments }}</div>
+            <span class="badge bg-primary-subtle text-primary fw-medium">{{ stats.inTransitShipments }} in transit</span>
+          </div>
+          <div class="tf-icon-box bg-primary-subtle text-primary">
+            <lucide-icon name="package" [size]="20"></lucide-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+      <div class="tf-card tf-kpi-card p-3 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-secondary small fw-medium mb-1">Delivered</div>
+            <div class="fs-2 fw-bold text-success lh-1 mb-2">{{ stats.deliveredShipments }}</div>
+            <span class="text-muted small">
+              {{ stats.totalShipments > 0 ? ((stats.deliveredShipments / stats.totalShipments) * 100 | number:'1.0-0') : 0 }}% completion rate
+            </span>
+          </div>
+          <div class="tf-icon-box bg-success-subtle text-success">
+            <lucide-icon name="check-circle-2" [size]="20"></lucide-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+      <div class="tf-card tf-kpi-card p-3 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-secondary small fw-medium mb-1">Overdue / Delayed</div>
+            <div class="fs-2 fw-bold text-danger lh-1 mb-2">{{ stats.overdueShipments }}</div>
+            <span class="text-muted small">{{ stats.delayedShipments }} marked delayed</span>
+          </div>
+          <div class="tf-icon-box bg-danger-subtle text-danger">
+            <lucide-icon name="alert-triangle" [size]="20"></lucide-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+      <div class="tf-card tf-kpi-card p-3 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-secondary small fw-medium mb-1">Fleet Availability</div>
+            <div class="fs-2 fw-bold lh-1 mb-2">{{ stats.availableDrivers }} <span class="fs-6 text-muted fw-normal">/ {{ stats.totalDrivers }}</span></div>
+            <span class="text-muted small">{{ stats.totalHubs }} active hubs</span>
+          </div>
+          <div class="tf-icon-box bg-warning-subtle text-warning-emphasis">
+            <lucide-icon name="truck" [size]="20"></lucide-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Center Grid -->
+  <div class="row g-4">
+    <!-- Left: Overdue Action Queue -->
+    <div class="col-lg-7">
+      <div class="tf-card h-100">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            <lucide-icon name="clock" [size]="17" class="text-danger"></lucide-icon>
+            <h6 class="fw-semibold mb-0">Overdue Shipments</h6>
+          </div>
+          <span class="badge bg-danger-subtle text-danger rounded-pill">{{ overdueShipments.length }}</span>
+        </div>
+
+        @if (overdueShipments.length === 0) {
+          <div class="p-5 text-center text-secondary small">
+            <lucide-icon name="check-circle-2" [size]="24" class="text-success mb-2"></lucide-icon>
+            <div class="fw-medium text-dark">All active shipments are on schedule</div>
+            <div class="text-muted">No overdue deliveries detected.</div>
+          </div>
+        } @else {
+          <div class="table-responsive">
+            <table class="table tf-table">
+              <thead>
+                <tr>
+                  <th>Tracking #</th>
+                  <th>Customer</th>
+                  <th>Route</th>
+                  <th>Est. Delivery</th>
+                  <th>Status</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (s of overdueShipments; track s.id) {
+                  <tr>
+                    <td class="fw-semibold">{{ s.trackingNumber }}</td>
+                    <td class="small">{{ s.customer.name }}</td>
+                    <td class="small text-secondary">{{ s.originHub.hubCode }} → {{ s.destinationHub.hubCode }}</td>
+                    <td class="text-danger fw-medium small">{{ s.estimatedDeliveryDate }}</td>
+                    <td><app-status-badge [status]="s.status"></app-status-badge></td>
+                    <td class="text-end">
+                      <a [routerLink]="['/shipments', s.id]" class="btn btn-sm btn-outline-primary">Inspect</a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right: Fulfillment & Network Readiness -->
+    <div class="col-lg-5">
+      <div class="tf-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div>
+          <h6 class="fw-semibold mb-1">Fulfillment Distribution</h6>
+          <p class="text-secondary small mb-3">Live breakdown across {{ stats.totalShipments }} total shipments</p>
+
+          <div class="progress mb-3" style="height: 10px; border-radius: 999px;">
+            <div class="progress-bar bg-success"
+                 [style.width.%]="stats.totalShipments > 0 ? (stats.deliveredShipments / stats.totalShipments) * 100 : 0">
+            </div>
+            <div class="progress-bar bg-primary"
+                 [style.width.%]="stats.totalShipments > 0 ? (stats.inTransitShipments / stats.totalShipments) * 100 : 0">
+            </div>
+            <div class="progress-bar bg-danger"
+                 [style.width.%]="stats.totalShipments > 0 ? (stats.delayedShipments / stats.totalShipments) * 100 : 0">
+            </div>
+          </div>
+
+          <div class="d-flex flex-column gap-2 small mb-4">
+            <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+              <span class="d-flex align-items-center gap-2">
+                <span class="rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                Delivered
+              </span>
+              <span class="fw-semibold">{{ stats.deliveredShipments }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+              <span class="d-flex align-items-center gap-2">
+                <span class="rounded-circle bg-primary" style="width: 8px; height: 8px;"></span>
+                In Transit
+              </span>
+              <span class="fw-semibold">{{ stats.inTransitShipments }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="d-flex align-items-center gap-2">
+                <span class="rounded-circle bg-danger" style="width: 8px; height: 8px;"></span>
+                Delayed
+              </span>
+              <span class="fw-semibold">{{ stats.delayedShipments }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-light rounded-3 p-3 border">
+          <div class="small fw-semibold mb-2">Network Directory</div>
+          <div class="row g-2 text-center">
+            <div class="col-4">
+              <a routerLink="/customers" class="text-decoration-none text-dark d-block p-2 bg-white rounded border">
+                <div class="fw-bold fs-6">{{ stats.totalCustomers }}</div>
+                <div class="text-muted" style="font-size: 0.72rem;">Customers</div>
+              </a>
+            </div>
+            <div class="col-4">
+              <a routerLink="/drivers" class="text-decoration-none text-dark d-block p-2 bg-white rounded border">
+                <div class="fw-bold fs-6">{{ stats.totalDrivers }}</div>
+                <div class="text-muted" style="font-size: 0.72rem;">Drivers</div>
+              </a>
+            </div>
+            <div class="col-4">
+              <a routerLink="/hubs" class="text-decoration-none text-dark d-block p-2 bg-white rounded border">
+                <div class="fw-bold fs-6">{{ stats.totalHubs }}</div>
+                <div class="text-muted" style="font-size: 0.72rem;">Hubs</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Shipments -->
+  <div class="tf-card mt-4">
+    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+      <h6 class="fw-semibold mb-0">Recent Shipments</h6>
+      <a routerLink="/shipments" class="small text-decoration-none fw-medium">View all →</a>
+    </div>
+    @if (recentShipments.length === 0) {
+      <div class="p-4 text-center text-secondary small">No shipments recorded yet.</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table tf-table">
+          <thead>
+            <tr>
+              <th>Tracking #</th>
+              <th>Customer</th>
+              <th>Route</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of recentShipments; track s.id) {
+              <tr>
+                <td class="fw-semibold">{{ s.trackingNumber }}</td>
+                <td class="small">{{ s.customer.name }}</td>
+                <td class="small text-secondary">{{ s.originHub.hubCode }} → {{ s.destinationHub.hubCode }}</td>
+                <td><app-status-badge [status]="s.priority"></app-status-badge></td>
+                <td><app-status-badge [status]="s.status"></app-status-badge></td>
+                <td class="text-end">
+                  <a [routerLink]="['/shipments', s.id]" class="btn btn-sm btn-outline-primary">Details</a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}

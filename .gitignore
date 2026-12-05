@@ -1,0 +1,20 @@
+# Compiled & build outputs
+target/
+dist/
+out-tsc/
+*.jar
+*.war
+
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+*.local
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

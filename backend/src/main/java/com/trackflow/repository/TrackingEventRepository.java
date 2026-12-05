@@ -1,0 +1,9 @@
+package com.trackflow.repository;
+
+import com.trackflow.entity.TrackingEvent;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface TrackingEventRepository extends JpaRepository<TrackingEvent, Long> {
+    List<TrackingEvent> findByShipmentIdOrderByEventTimeDesc(Long shipmentId);
+}
