@@ -10,7 +10,7 @@ import { LucideAngularModule } from 'lucide-angular';
     @if (visible) {
       <div class="modal d-block" tabindex="-1" style="background: rgba(11, 17, 32, 0.55); backdrop-filter: blur(2px);">
         <div class="modal-dialog modal-dialog-centered modal-sm">
-          <div class="modal-content border-0 shadow-lg rounded-3">
+          <div class="modal-content border rounded-3" style="border-color: var(--tf-border) !important; box-shadow: 0 4px 12px rgba(16, 27, 50, 0.08);">
             <div class="modal-body p-4 text-center">
               <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger"
                    style="width: 44px; height: 44px;">

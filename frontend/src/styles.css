@@ -56,6 +56,11 @@ body {
 }
 
 /* Page Header */
+.tf-page-title,
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
 .tf-page-title {
   font-size: 1.35rem;
   font-weight: 700;
