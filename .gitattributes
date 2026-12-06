@@ -1,0 +1,2 @@
+backend/src/main/resources/static/** linguist-generated=true
+frontend/.angular/** linguist-generated=true
