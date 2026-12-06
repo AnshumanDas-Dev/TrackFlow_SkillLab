@@ -31,12 +31,57 @@ body {
 .tf-card {
   background: var(--tf-surface);
   border: 1px solid var(--tf-border);
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 27, 50, 0.04);
+}
+
+.tf-card-header {
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--tf-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tf-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+}
+
+.tf-progress-track {
+  height: 8px;
+  background-color: var(--tf-surface-subtle);
+  border-radius: 9999px;
+  overflow: hidden;
+  display: flex;
+}
+
+.tf-progress-segment {
+  height: 100%;
+  transition: width 0.3s ease;
 }
 
 .tf-kpi-card {
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.tf-kpi-value {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.tf-skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: tf-shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+
+@keyframes tf-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 .tf-kpi-card:hover {

@@ -11,10 +11,10 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, LucideAngularModule, ConfirmDialogComponent],
   template: `
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
       <div>
-        <h4 class="fw-bold mb-1">Customers</h4>
-        <p class="text-secondary small mb-0">Manage shippers and business accounts</p>
+        <h1 class="tf-page-title mb-1">Customers</h1>
+        <p class="tf-page-subtitle mb-0">Manage shippers and business accounts</p>
       </div>
       <button class="btn btn-primary btn-sm d-flex align-items-center gap-1" (click)="openForm()">
         <lucide-icon name="plus" [size]="15"></lucide-icon>

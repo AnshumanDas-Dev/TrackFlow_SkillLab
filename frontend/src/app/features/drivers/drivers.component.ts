@@ -12,10 +12,10 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, LucideAngularModule, StatusBadgeComponent, ConfirmDialogComponent],
   template: `
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
       <div>
-        <h4 class="fw-bold mb-1">Drivers &amp; Fleet</h4>
-        <p class="text-secondary small mb-0">Manage delivery personnel and vehicle assignments</p>
+        <h1 class="tf-page-title mb-1">Drivers &amp; Fleet</h1>
+        <p class="tf-page-subtitle mb-0">Manage delivery personnel and vehicle assignments</p>
       </div>
       <button class="btn btn-primary btn-sm d-flex align-items-center gap-1" (click)="openForm()">
         <lucide-icon name="plus" [size]="15"></lucide-icon>
@@ -73,9 +73,9 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
             <div class="col-md-4">
               <label class="form-label small fw-medium">Status *</label>
               <select class="form-select form-select-sm" formControlName="status">
-                <option value="AVAILABLE">AVAILABLE</option>
-                <option value="ON_ROUTE">ON_ROUTE</option>
-                <option value="OFF_DUTY">OFF_DUTY</option>
+                <option value="AVAILABLE">Available</option>
+                <option value="ON_ROUTE">On Route</option>
+                <option value="OFF_DUTY">Off Duty</option>
               </select>
             </div>
           </div>
@@ -112,11 +112,11 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
                 <tr>
                   <td class="fw-medium">{{ d.fullName }}</td>
                   <td class="small">{{ d.phone }}</td>
-                  <td class="small text-secondary">{{ d.licenseNumber }}</td>
-                  <td class="small">{{ d.vehicleType }} · <span class="fw-medium">{{ d.vehiclePlate }}</span></td>
+                  <td class="small text-secondary tf-mono">{{ d.licenseNumber }}</td>
+                  <td class="small">{{ d.vehicleType }} · <span class="fw-medium tf-mono">{{ d.vehiclePlate }}</span></td>
                   <td><app-status-badge [status]="d.status"></app-status-badge></td>
                   <td class="text-end">
-                    <button class="btn btn-sm btn-light me-1" (click)="openForm(d)">
+                    <button class="btn btn-sm btn-light me-1" (click)="openForm(d)" title="Edit driver" aria-label="Edit driver">
                       <lucide-icon name="pencil" [size]="14"></lucide-icon>
                     </button>
                     <button class="btn btn-sm btn-light text-danger" (click)="deleteTargetId = d.id!">

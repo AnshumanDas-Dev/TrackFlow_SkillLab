@@ -14,10 +14,10 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule, ReactiveFormsModule, LucideAngularModule, StatusBadgeComponent, ConfirmDialogComponent],
   template: `
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
       <div>
-        <h4 class="fw-bold mb-1">Shipments</h4>
-        <p class="text-secondary small mb-0">Register, assign, filter, and export shipments</p>
+        <h1 class="tf-page-title mb-1">Shipments</h1>
+        <p class="tf-page-subtitle mb-0">Register, assign, filter, and export shipments</p>
       </div>
       <div class="d-flex gap-2">
         <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" (click)="exportCsv()">

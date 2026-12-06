@@ -15,10 +15,10 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, LucideAngularModule, ConfirmDialogComponent],
   template: `
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
       <div>
-        <h4 class="fw-bold mb-1">Logistics Hubs</h4>
-        <p class="text-secondary small mb-0">Manage regional sortation and distribution centers</p>
+        <h1 class="tf-page-title mb-1">Logistics Hubs</h1>
+        <p class="tf-page-subtitle mb-0">Manage regional sortation and distribution centers</p>
       </div>
       <button class="btn btn-primary btn-sm d-flex align-items-center gap-1" (click)="openForm()">
         <lucide-icon name="plus" [size]="15"></lucide-icon>
@@ -115,7 +115,7 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
             <tbody>
               @for (h of hubs; track h.id) {
                 <tr>
-                  <td class="fw-semibold">{{ h.hubCode }}</td>
+                  <td class="fw-semibold tf-mono">{{ h.hubCode }}</td>
                   <td>{{ h.name }}</td>
                   <td class="small">{{ h.city }}</td>
                   <td class="small">{{ h.capacity | number }}</td>

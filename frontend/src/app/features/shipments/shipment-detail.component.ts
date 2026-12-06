@@ -17,8 +17,11 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
   template: `
     <div class="d-flex justify-content-between align-items-center mb-4 no-print">
       <div class="d-flex align-items-center gap-2">
-        <a routerLink="/shipments" class="btn btn-sm btn-light">← Back</a>
-        <h4 class="fw-bold mb-0">Shipment Details</h4>
+        <a routerLink="/shipments" class="btn btn-sm btn-light border d-inline-flex align-items-center gap-1">
+          <lucide-icon name="arrow-left" [size]="14"></lucide-icon>
+          <span>Back</span>
+        </a>
+        <h1 class="tf-page-title mb-0">Shipment Details</h1>
       </div>
       <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1" (click)="printReceipt()">
         <lucide-icon name="printer" [size]="15"></lucide-icon>
@@ -102,12 +105,12 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
                 <div class="col-md-6">
                   <label class="form-label small fw-medium">New Status *</label>
                   <select class="form-select form-select-sm" formControlName="status">
-                    <option value="IN_TRANSIT">IN_TRANSIT</option>
-                    <option value="AT_HUB">AT_HUB</option>
-                    <option value="OUT_FOR_DELIVERY">OUT_FOR_DELIVERY</option>
-                    <option value="DELIVERED">DELIVERED</option>
-                    <option value="DELAYED">DELAYED</option>
-                    <option value="CANCELLED">CANCELLED</option>
+                    <option value="IN_TRANSIT">In Transit</option>
+                    <option value="AT_HUB">At Hub</option>
+                    <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+                    <option value="DELIVERED">Delivered</option>
+                    <option value="DELAYED">Delayed</option>
+                    <option value="CANCELLED">Cancelled</option>
                   </select>
                 </div>
                 <div class="col-md-6">

@@ -13,8 +13,8 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
   imports: [CommonModule, FormsModule, RouterLink, LucideAngularModule, StatusBadgeComponent],
   template: `
     <div class="mb-4">
-      <h4 class="fw-bold mb-1">Track Shipment</h4>
-      <p class="text-secondary small mb-0">Enter a tracking number (e.g., TF-2026-1001) to view live status and history</p>
+      <h1 class="tf-page-title mb-1">Track Shipment</h1>
+      <p class="tf-page-subtitle mb-0">Enter a tracking number (e.g., TF-2026-1001) to view live status and history</p>
     </div>
 
     <div class="tf-card p-4 mb-4">
@@ -32,9 +32,10 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
 
     @if (shipment) {
       <div class="tf-card p-4">
-        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 border-bottom pb-3 mb-3">
           <div>
-            <h5 class="fw-bold mb-0">{{ shipment.trackingNumber }}</h5>
+            <div class="text-secondary small text-uppercase fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.05em;">Tracking Number</div>
+            <h5 class="fw-bold tf-mono mb-1">{{ shipment.trackingNumber }}</h5>
             <small class="text-secondary">{{ shipment.originHub.city }} → {{ shipment.destinationHub.city }}</small>
           </div>
           <div class="d-flex align-items-center gap-2">
@@ -44,21 +45,31 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
         </div>
 
         <h6 class="fw-semibold small text-uppercase text-secondary mb-3">Event History</h6>
-        <div class="mt-2">
-          @for (e of events; track e.id) {
-            <div class="tf-timeline-item">
-              <span class="tf-timeline-dot"></span>
-              <div class="d-flex justify-content-between align-items-center">
-                <app-status-badge [status]="e.status"></app-status-badge>
-                <small class="text-muted">{{ e.eventTime | date:'medium' }}</small>
+        @if (events.length === 0) {
+          <div class="text-secondary small py-3">No tracking events recorded yet.</div>
+        } @else {
+          <div class="mt-2">
+            @for (e of events; track e.id) {
+              <div class="tf-timeline-item">
+                <span class="tf-timeline-dot"></span>
+                <div class="d-flex justify-content-between align-items-center">
+                  <app-status-badge [status]="e.status"></app-status-badge>
+                  <small class="text-muted">{{ e.eventTime | date:'medium' }}</small>
+                </div>
+                <div class="fw-medium small mt-1">{{ e.location }}</div>
+                @if (e.remarks) {
+                  <div class="text-secondary small">{{ e.remarks }}</div>
+                }
               </div>
-              <div class="fw-medium small mt-1">{{ e.location }}</div>
-              @if (e.remarks) {
-                <div class="text-secondary small">{{ e.remarks }}</div>
-              }
-            </div>
-          }
-        </div>
+            }
+          </div>
+        }
+      </div>
+    } @else if (!loading && !error) {
+      <div class="tf-card p-5 text-center text-secondary small">
+        <lucide-icon name="map-pin" [size]="24" class="text-primary mb-2"></lucide-icon>
+        <div class="fw-medium text-dark">Ready to track</div>
+        <div>Enter a tracking number above to view shipment status and route history.</div>
       </div>
     }
   `
