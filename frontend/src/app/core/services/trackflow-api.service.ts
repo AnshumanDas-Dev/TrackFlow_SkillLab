@@ -17,7 +17,7 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class TrackFlowApiService {
-  private readonly baseUrl = 'http://localhost:8080/api';
+  private readonly baseUrl = '/api';
 
   constructor(private http: HttpClient) {}
 
