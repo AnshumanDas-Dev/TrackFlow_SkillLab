@@ -1,37 +1,37 @@
 .tf-sidebar {
-  width: 248px;
-  min-width: 248px;
+  width: 236px;
+  min-width: 236px;
   background-color: var(--tf-sidebar);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .tf-brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background-color: var(--tf-primary);
-  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background-color: var(--tf-accent);
+  color: #16382C;
 }
 
 .tf-nav-link {
-  color: #94a3b8;
-  border-radius: 8px;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.86rem;
+  color: #cbd5e1;
+  border-radius: 5px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
   font-weight: 500;
   transition: background-color 0.15s ease, color 0.15s ease;
   border-left: 3px solid transparent;
 }
 
 .tf-nav-link:hover {
-  color: #f8fafc;
+  color: #ffffff;
   background-color: var(--tf-sidebar-hover);
 }
 
 .tf-nav-link.active {
   color: #ffffff;
   background-color: var(--tf-sidebar-active);
-  border-left-color: #3b82f6;
+  border-left-color: var(--tf-accent);
 }
 
 @media (max-width: 767.98px) {

@@ -1,121 +1,52 @@
 :root {
-  --tf-navy: #101B32;
-  --tf-sidebar: #0B1428;
-  --tf-bg: #F6F7F9;
+  --tf-bg: #F7F6F2;
   --tf-surface: #FFFFFF;
-  --tf-surface-subtle: #F1F5F9;
-  --tf-border: #E3E8EF;
-  --tf-text: #172033;
-  --tf-text-secondary: #68758A;
-  --tf-muted: #68758A;
-  --tf-primary: #2563EB;
-  --tf-primary-hover: #1D4ED8;
-  --tf-primary-soft: #EFF6FF;
+  --tf-surface-subtle: #EFECE4;
+  --tf-border: #E2E0D8;
+  --tf-text: #1C1F1D;
+  --tf-text-secondary: #5C635E;
+  --tf-muted: #5C635E;
+  --tf-primary: #16382C;
+  --tf-primary-hover: #0F2920;
+  --tf-accent: #A3E635;
+  --tf-sidebar: #16382C;
+  --tf-sidebar-hover: rgba(255, 255, 255, 0.07);
+  --tf-sidebar-active: rgba(163, 230, 53, 0.14);
   --tf-success: #16865B;
-  --tf-warning: #D99A20;
-  --tf-danger: #DC454F;
-  --tf-sidebar-hover: rgba(255, 255, 255, 0.06);
-  --tf-sidebar-active: rgba(37, 99, 235, 0.22);
+  --tf-warning: #B45309;
+  --tf-danger: #B91C1C;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--tf-bg);
   color: var(--tf-text);
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Surfaces & Cards */
+/* Surfaces */
 .tf-card {
   background: var(--tf-surface);
   border: 1px solid var(--tf-border);
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(16, 27, 50, 0.04);
-}
-
-.tf-card-header {
-  padding: 0.875rem 1.25rem;
-  border-bottom: 1px solid var(--tf-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.tf-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
-  letter-spacing: -0.01em;
-}
-
-.tf-progress-track {
-  height: 8px;
-  background-color: var(--tf-surface-subtle);
-  border-radius: 9999px;
-  overflow: hidden;
-  display: flex;
-}
-
-.tf-progress-segment {
-  height: 100%;
-  transition: width 0.3s ease;
-}
-
-.tf-kpi-card {
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-}
-
-.tf-kpi-value {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-.tf-skeleton {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-  background-size: 200% 100%;
-  animation: tf-shimmer 1.4s infinite;
   border-radius: 6px;
 }
 
-@keyframes tf-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-.tf-kpi-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-  border-color: #cbd5e1;
-}
-
-.tf-icon-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-/* Page Header */
 .tf-page-title,
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--tf-text);
 }
 
 .tf-page-title {
   font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--tf-text);
 }
 
 .tf-page-subtitle {
-  font-size: 0.84rem;
-  color: var(--tf-muted);
+  font-size: 0.83rem;
+  color: var(--tf-text-secondary);
 }
 
 /* Tables */
@@ -124,30 +55,26 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .tf-table thead th {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--tf-muted);
-  font-weight: 600;
-  background-color: #f8fafc;
+  letter-spacing: 0.06em;
+  color: var(--tf-text-secondary);
+  font-weight: 700;
+  background-color: #FAF9F6;
   border-bottom: 1px solid var(--tf-border);
-  padding: 0.75rem 1rem;
+  padding: 0.7rem 0.9rem;
   white-space: nowrap;
 }
 
 .tf-table tbody td {
   vertical-align: middle;
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid #F0EEE8;
   color: var(--tf-text);
 }
 
-.tf-table tbody tr {
-  transition: background-color 0.12s ease;
-}
-
 .tf-table tbody tr:hover {
-  background-color: #f8fafc;
+  background-color: #FAF9F6;
 }
 
 .tf-table tbody tr:last-child td {
@@ -159,37 +86,28 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  padding: 0.28rem 0.65rem;
-  border-radius: 9999px;
+  padding: 0.24rem 0.55rem;
+  border-radius: 4px;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .tf-badge-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background-color: currentColor;
 }
 
-/* Forms & Inputs */
+/* Forms & Buttons */
 .form-control:focus,
 .form-select:focus {
   border-color: var(--tf-primary);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  box-shadow: 0 0 0 3px rgba(22, 56, 44, 0.12);
 }
 
-.tf-form-panel {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid var(--tf-primary);
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-}
-
-/* Buttons */
 .btn-primary {
   background-color: var(--tf-primary);
   border-color: var(--tf-primary);
@@ -201,12 +119,22 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--tf-primary-hover);
 }
 
+.btn-outline-primary {
+  color: var(--tf-primary);
+  border-color: var(--tf-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--tf-primary);
+  border-color: var(--tf-primary);
+}
+
 /* Timeline */
 .tf-timeline-item {
   position: relative;
-  padding-left: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-left: 2px solid var(--tf-border);
+  padding-left: 1.4rem;
+  padding-bottom: 1.15rem;
+  border-left: 1px solid var(--tf-border);
 }
 
 .tf-timeline-item:last-child {
@@ -216,14 +144,13 @@ h1, h2, h3, h4, h5, h6 {
 
 .tf-timeline-dot {
   position: absolute;
-  left: -6px;
-  top: 4px;
-  width: 10px;
-  height: 10px;
+  left: -5px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--tf-primary);
   border: 2px solid #ffffff;
-  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
 }
 
 @media print {
@@ -235,6 +162,5 @@ h1, h2, h3, h4, h5, h6 {
   }
   .tf-card {
     border: none !important;
-    box-shadow: none !important;
   }
 }
