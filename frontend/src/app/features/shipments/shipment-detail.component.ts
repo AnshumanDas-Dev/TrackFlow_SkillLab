@@ -4,7 +4,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
 import * as L from 'leaflet';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 import { TrackFlowApiService } from '../../core/services/trackflow-api.service';
 import { MapService } from '../../core/services/map.service';
 import { Hub, Shipment, TrackingEvent } from '../../core/models/trackflow.models';
@@ -235,13 +236,16 @@ export class ShipmentDetailComponent implements OnInit, OnDestroy {
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(this.map);
 
-    const originQuery = `${s.originHub.address}, ${s.originHub.city}`;
-    const destQuery = s.deliveryAddress || `${s.destinationHub.address}, ${s.destinationHub.city}`;
+    const origin$ = this.mapService.geocode(`${s.originHub.address}, ${s.originHub.city}`).pipe(
+      switchMap((pt) => (pt ? of(pt) : this.mapService.geocode(s.originHub.city)))
+    );
 
-    forkJoin([
-      this.mapService.geocode(originQuery),
-      this.mapService.geocode(destQuery)
-    ]).subscribe(([originPt, destPt]) => {
+    const dest$ = this.mapService.geocode(s.deliveryAddress).pipe(
+      switchMap((pt) => (pt ? of(pt) : this.mapService.geocode(`${s.destinationHub.address}, ${s.destinationHub.city}`))),
+      switchMap((pt) => (pt ? of(pt) : this.mapService.geocode(s.destinationHub.city)))
+    );
+
+    forkJoin([origin$, dest$]).subscribe(([originPt, destPt]) => {
       if (!originPt || !destPt) {
         this.mapError = 'Unable to geocode one or both addresses for route display.';
         return;
