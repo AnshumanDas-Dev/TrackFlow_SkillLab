@@ -147,6 +147,9 @@ public class ShipmentService {
 
     public void delete(Long id) {
         Shipment existing = findById(id);
+        if (!trackingEventRepository.findByShipmentIdOrderByEventTimeDesc(id).isEmpty()) {
+            throw new BusinessRuleException("Cannot delete shipment with existing tracking history.");
+        }
         shipmentRepository.delete(existing);
     }
 
