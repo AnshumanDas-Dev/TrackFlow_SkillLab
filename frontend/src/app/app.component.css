@@ -3,6 +3,35 @@
   min-width: 236px;
   background-color: var(--tf-sidebar);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: margin-left 0.2s ease, transform 0.2s ease;
+  z-index: 1045;
+}
+
+.tf-sidebar-closed {
+  margin-left: -236px;
+}
+
+.tf-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 27, 50, 0.45);
+  z-index: 1040;
+}
+
+@media (max-width: 767.98px) {
+  .tf-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    margin-left: 0;
+    transform: translateX(0);
+  }
+
+  .tf-sidebar.tf-sidebar-closed {
+    margin-left: 0;
+    transform: translateX(-100%);
+  }
 }
 
 .tf-brand-mark {

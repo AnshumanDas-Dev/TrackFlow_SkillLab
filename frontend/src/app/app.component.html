@@ -1,6 +1,11 @@
-<div class="d-flex flex-column flex-md-row min-vh-100">
-  <!-- Dark Navy Sidebar -->
-  <aside class="tf-sidebar text-white d-flex flex-column p-3 no-print">
+<div class="d-flex min-vh-100 position-relative">
+  <!-- Mobile Backdrop -->
+  @if (sidebarOpen) {
+    <div class="tf-sidebar-backdrop d-md-none no-print" (click)="toggleSidebar()"></div>
+  }
+
+  <!-- Collapsible Forest Green Sidebar -->
+  <aside class="tf-sidebar text-white d-flex flex-column p-3 no-print" [class.tf-sidebar-closed]="!sidebarOpen">
     <div class="d-flex align-items-center gap-2 px-2 py-2 mb-4 border-bottom border-white border-opacity-10">
       <div class="tf-brand-mark d-flex align-items-center justify-content-center">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -10,4 +10,16 @@ import { ToastContainerComponent } from './shared/components/toast-container.com
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent {}
+export class AppComponent {
+  sidebarOpen = typeof window !== 'undefined' ? window.innerWidth >= 768 : true;
+
+  toggleSidebar(): void {
+    this.sidebarOpen = !this.sidebarOpen;
+  }
+
+  closeOnMobile(): void {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      this.sidebarOpen = false;
+    }
+  }
+}

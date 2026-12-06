@@ -1,12 +1,6 @@
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-  <div>
-    <h1 class="tf-page-title mb-1">Operations Overview</h1>
-    <p class="tf-page-subtitle mb-0">Live consignment telemetry, dispatch exceptions, and hub readiness</p>
-  </div>
-  <a routerLink="/shipments" class="btn btn-primary btn-sm d-flex align-items-center gap-1">
-    <lucide-icon name="plus" [size]="14"></lucide-icon>
-    <span>Register Shipment</span>
-  </a>
+<div class="mb-4">
+  <h1 class="tf-page-title mb-1">Operations Overview</h1>
+  <p class="tf-page-subtitle mb-0">Live consignment telemetry, dispatch exceptions, and hub readiness</p>
 </div>
 
 @if (loading) {
@@ -20,15 +14,15 @@
     <button class="btn btn-sm btn-outline-danger" (click)="loadDashboard()">Retry</button>
   </div>
 } @else if (stats) {
-  <!-- Unified Operations Telemetry Strip (No 4-identical-card grid) -->
+  <!-- Unified Operations Telemetry Strip -->
   <div class="tf-card mb-4">
     <div class="row g-0">
-      <div class="col-6 col-md-3 p-3 border-end">
+      <div class="col-6 col-md-3 p-3 border-end border-bottom border-md-bottom-0">
         <div class="text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.06em; color: var(--tf-text-secondary);">Total Shipments</div>
         <div class="fs-3 fw-bold mt-1">{{ stats.totalShipments }}</div>
-        <div class="small text-secondary">{{ stats.inTransitShipments }} active in transit</div>
+        <div class="small text-secondary">{{ stats.inTransitShipments }} in transit</div>
       </div>
-      <div class="col-6 col-md-3 p-3 border-end">
+      <div class="col-6 col-md-3 p-3 border-end border-bottom border-md-bottom-0">
         <div class="text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.06em; color: var(--tf-text-secondary);">Delivered</div>
         <div class="fs-3 fw-bold mt-1" style="color: var(--tf-success);">{{ stats.deliveredShipments }}</div>
         <div class="small text-secondary">
@@ -41,21 +35,23 @@
         <div class="small text-secondary">{{ stats.delayedShipments }} marked delayed</div>
       </div>
       <div class="col-6 col-md-3 p-3">
-        <div class="text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.06em; color: var(--tf-text-secondary);">Fleet &amp; Hubs</div>
-        <div class="fs-3 fw-bold mt-1">{{ stats.availableDrivers }}<span class="fs-6 fw-normal text-secondary">/{{ stats.totalDrivers }}</span></div>
-        <div class="small text-secondary">Available drivers · {{ stats.totalHubs }} hubs</div>
+        <div class="text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.06em; color: var(--tf-text-secondary);">Fleet Availability</div>
+        <div class="fs-3 fw-bold mt-1">{{ stats.availableDrivers }}<span class="fs-6 fw-normal text-secondary"> / {{ stats.totalDrivers }}</span></div>
+        <div class="small text-secondary">Drivers ready for dispatch</div>
       </div>
     </div>
   </div>
 
   <!-- Asymmetric Command Layout -->
   <div class="row g-4">
-    <!-- Left Centerpiece (8 cols): Shipment Operations & Overdue Exceptions -->
+    <!-- Left Centerpiece (8 cols): Recent Shipment Operations & Overdue Exceptions -->
     <div class="col-lg-8 d-flex flex-column gap-4">
-      <!-- Recent Shipments Centerpiece -->
       <div class="tf-card">
         <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
-          <h6 class="fw-bold mb-0">Recent Shipment Operations</h6>
+          <div>
+            <h6 class="fw-bold mb-0">Recent Shipment Activity</h6>
+            <small class="text-secondary">Latest consignments synced with MySQL</small>
+          </div>
           <a routerLink="/shipments" class="small text-decoration-none fw-semibold" style="color: var(--tf-primary);">View all →</a>
         </div>
         @if (recentShipments.length === 0) {
@@ -65,23 +61,23 @@
             <table class="table tf-table">
               <thead>
                 <tr>
-                  <th>Tracking #</th>
-                  <th>Customer</th>
-                  <th>Route</th>
-                  <th>Priority</th>
-                  <th>Status</th>
-                  <th class="text-end">Action</th>
+                  <th style="min-width: 130px;">Tracking #</th>
+                  <th style="min-width: 130px;">Customer</th>
+                  <th style="min-width: 160px;">Route</th>
+                  <th style="min-width: 100px;">Priority</th>
+                  <th style="min-width: 145px;">Status</th>
+                  <th class="text-end" style="min-width: 85px;">Action</th>
                 </tr>
               </thead>
               <tbody>
                 @for (s of recentShipments; track s.id) {
                   <tr>
                     <td class="fw-semibold text-nowrap">{{ s.trackingNumber }}</td>
-                    <td class="small">{{ s.customer.name }}</td>
+                    <td class="small text-nowrap">{{ s.customer.name }}</td>
                     <td class="small text-secondary text-nowrap">{{ s.originHub.hubCode }} → {{ s.destinationHub.hubCode }}</td>
-                    <td><app-status-badge [status]="s.priority"></app-status-badge></td>
-                    <td><app-status-badge [status]="s.status"></app-status-badge></td>
-                    <td class="text-end">
+                    <td class="text-nowrap"><app-status-badge [status]="s.priority"></app-status-badge></td>
+                    <td class="text-nowrap"><app-status-badge [status]="s.status"></app-status-badge></td>
+                    <td class="text-end text-nowrap">
                       <a [routerLink]="['/shipments', s.id]" class="btn btn-sm btn-outline-primary">Details</a>
                     </td>
                   </tr>
@@ -92,7 +88,6 @@
         }
       </div>
 
-      <!-- Overdue Shipments -->
       <div class="tf-card">
         <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
           <div class="d-flex align-items-center gap-2">
@@ -108,21 +103,21 @@
             <table class="table tf-table">
               <thead>
                 <tr>
-                  <th>Tracking #</th>
-                  <th>Customer</th>
-                  <th>Est. Delivery</th>
-                  <th>Status</th>
-                  <th class="text-end">Action</th>
+                  <th style="min-width: 130px;">Tracking #</th>
+                  <th style="min-width: 130px;">Customer</th>
+                  <th style="min-width: 115px;">Est. Delivery</th>
+                  <th style="min-width: 145px;">Status</th>
+                  <th class="text-end" style="min-width: 85px;">Action</th>
                 </tr>
               </thead>
               <tbody>
                 @for (s of overdueShipments; track s.id) {
                   <tr>
                     <td class="fw-semibold text-nowrap">{{ s.trackingNumber }}</td>
-                    <td class="small">{{ s.customer.name }}</td>
-                    <td class="small fw-semibold" style="color: var(--tf-danger);">{{ s.estimatedDeliveryDate }}</td>
-                    <td><app-status-badge [status]="s.status"></app-status-badge></td>
-                    <td class="text-end">
+                    <td class="small text-nowrap">{{ s.customer.name }}</td>
+                    <td class="small fw-semibold text-nowrap" style="color: var(--tf-danger);">{{ s.estimatedDeliveryDate }}</td>
+                    <td class="text-nowrap"><app-status-badge [status]="s.status"></app-status-badge></td>
+                    <td class="text-end text-nowrap">
                       <a [routerLink]="['/shipments', s.id]" class="btn btn-sm btn-outline-primary">Inspect</a>
                     </td>
                   </tr>
@@ -134,11 +129,11 @@
       </div>
     </div>
 
-    <!-- Right Column (4 cols): Delivery Distribution & Network Summary -->
+    <!-- Right Column (4 cols): Reconciled Delivery Distribution & Network Directory -->
     <div class="col-lg-4 d-flex flex-column gap-4">
       <div class="tf-card p-3">
         <h6 class="fw-bold mb-1">Delivery Distribution</h6>
-        <p class="text-secondary small mb-3">Across {{ stats.totalShipments }} total shipments</p>
+        <p class="text-secondary small mb-3">Reconciled across {{ stats.totalShipments }} total shipments</p>
 
         <div class="progress mb-3" style="height: 8px; border-radius: 4px; background-color: var(--tf-surface-subtle);">
           <div class="progress-bar" style="background-color: var(--tf-success);"
@@ -146,6 +141,9 @@
           </div>
           <div class="progress-bar" style="background-color: var(--tf-primary);"
                [style.width.%]="stats.totalShipments > 0 ? (stats.inTransitShipments / stats.totalShipments) * 100 : 0">
+          </div>
+          <div class="progress-bar" style="background-color: var(--tf-warning);"
+               [style.width.%]="stats.totalShipments > 0 ? ((stats.totalShipments - stats.deliveredShipments - stats.inTransitShipments - stats.delayedShipments) / stats.totalShipments) * 100 : 0">
           </div>
           <div class="progress-bar" style="background-color: var(--tf-danger);"
                [style.width.%]="stats.totalShipments > 0 ? (stats.delayedShipments / stats.totalShipments) * 100 : 0">
@@ -160,6 +158,10 @@
           <div class="d-flex justify-content-between py-1 border-bottom">
             <span class="text-secondary">In Transit</span>
             <span class="fw-bold">{{ stats.inTransitShipments }}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span class="text-secondary">Created / At Hub / Out for Delivery</span>
+            <span class="fw-bold">{{ stats.totalShipments - stats.deliveredShipments - stats.inTransitShipments - stats.delayedShipments }}</span>
           </div>
           <div class="d-flex justify-content-between py-1">
             <span class="text-secondary">Delayed</span>
@@ -176,7 +178,7 @@
             <span class="fw-bold">{{ stats.totalCustomers }}</span>
           </a>
           <a routerLink="/drivers" class="d-flex justify-content-between align-items-center p-2 rounded text-decoration-none text-dark border">
-            <span>Drivers ({{ stats.availableDrivers }} available)</span>
+            <span>Drivers</span>
             <span class="fw-bold">{{ stats.totalDrivers }}</span>
           </a>
           <a routerLink="/hubs" class="d-flex justify-content-between align-items-center p-2 rounded text-decoration-none text-dark border">
